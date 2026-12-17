@@ -5,21 +5,29 @@ const FLAVOURS = {
   gelato: [
     { name: 'Fior di Latte', c: '#fbf7ea' },
     { name: 'Stracciatella', c: '#f8f3e4', chunk: '#3b2418' },
+    { name: 'Yoghurt', c: '#f4f3ee' },
+    { name: 'Ricotta & vijg', c: '#efe0d0', chunk: '#7b3f5a' },
+    { name: 'Cheesecake', c: '#f3e2b8', chunk: '#c48a4a' },
+    { name: 'Karamel & zeezout', c: '#d69a52' },
+    { name: 'Koffie', c: '#a57856' },
+    { name: 'Melkchocolade', c: '#8a5a3c' },
+    { name: 'Chocolade, karamel & zeezout', c: '#73452c', chunk: '#e0a35c' },
+    { name: 'Vanille', c: '#f6e7b0', chunk: '#3a2a1a' },
+    { name: 'Crema', c: '#f3d98f' },
+    { name: 'Tiramisu', c: '#d9bc93', chunk: '#5a3a22' },
     { name: 'Pistache', c: '#b9c98a' },
     { name: 'Hazelnoot', c: '#c79a6b' },
-    { name: 'Tiramisu', c: '#d9bc93', chunk: '#5a3a22' },
-    { name: 'Karamel & zeezout', c: '#d69a52' },
-    { name: 'Ricotta & vijg', c: '#efe0d0', chunk: '#7b3f5a' },
-    { name: 'Melkchocolade', c: '#8a5a3c' },
-    { name: 'Koffie', c: '#a57856' },
   ],
   sorbetto: [
     { name: 'Citroen', c: '#f5e27a' },
-    { name: 'Framboos', c: '#d9485f' },
-    { name: 'Aardbei', c: '#ef7a85' },
     { name: 'Mango', c: '#f6b042' },
     { name: 'Passievrucht', c: '#f1c84b', chunk: '#2c2a1e' },
+    { name: 'Framboos', c: '#d9485f' },
+    { name: 'Aardbei', c: '#ef7a85' },
+    { name: 'Kokos', c: '#faf8f2', chunk: '#d6c9b0' },
     { name: 'Pure chocolade', c: '#4a2a1c' },
+    { name: 'Pistache', c: '#a3bb68' },
+    { name: 'Hazelnoot', c: '#b8875a' },
   ],
 };
 
@@ -213,13 +221,27 @@ const chips = new Map();
 const ALL_FLAVOURS = [...FLAVOURS.gelato, ...FLAVOURS.sorbetto];
 let picked = [];
 
+function miniScoop(flavour) {
+  const wrap = document.createElement('span');
+  wrap.className = 'chip__scoop';
+  wrap.setAttribute('aria-hidden', 'true');
+  const scoop = document.createElement('span');
+  scoop.className = 'scoop scoop--mini';
+  scoop.style.setProperty('--c', flavour.c);
+  if (flavour.chunk) {
+    scoop.dataset.chunks = '';
+    scoop.style.setProperty('--chunk', flavour.chunk);
+  }
+  wrap.append(scoop);
+  return wrap;
+}
+
 function renderChips(list, container) {
   for (const flavour of list) {
     const chip = document.createElement('button');
     chip.className = 'chip';
     chip.type = 'button';
-    chip.textContent = flavour.name;
-    chip.style.setProperty('--c', flavour.c);
+    chip.append(miniScoop(flavour), flavour.name);
     chip.addEventListener('click', () => {
       stopAutoplay();
       addScoop(flavour);
@@ -286,12 +308,9 @@ function resetCone() {
   updateResult();
 }
 
-document.getElementById('resetCone').addEventListener('click', () => {
-  stopAutoplay();
-  resetCone();
-});
+document.getElementById('resetCone').addEventListener('click', resetCone);
 
-/* Autoplay: stacks random cones until the visitor touches the builder. */
+/* Autoplay: stacks random cones until the visitor picks a flavour. */
 
 let autoplay = !reducedMotion;
 let autoTimer = null;
@@ -325,9 +344,8 @@ if (autoplay) {
       builderVisible = entry.isIntersecting;
       if (builderVisible && autoplay && !autoTimer) autoTimer = setTimeout(autoStep, 400);
     },
-    { threshold: 0.35 },
+    { threshold: 0.1 },
   ).observe(builderEl);
-  coneEl.addEventListener('pointerdown', stopAutoplay);
 } else {
   hintEl.hidden = true;
 }
