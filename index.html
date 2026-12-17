@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadeau: Gelato Workshop bij Massimo Gelato</title>
+    <meta name="description" content="Een smakelijk cadeau om samen te beleven: een gelato workshop bij Massimo Gelato op zaterdag 16 januari 2027." />
+    <link rel="icon" href="/img/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="is-wrapped">
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="holly" viewBox="0 0 120 80">
+          <path d="M60 44 C44 30 30 34 14 22 C20 34 10 40 18 48 C22 44 30 46 30 52 C38 46 46 52 60 44Z" fill="#4B6630" />
+          <path d="M60 44 C76 30 90 34 106 22 C100 34 110 40 102 48 C98 44 90 46 90 52 C82 46 74 52 60 44Z" fill="#5E7F3C" />
+          <path d="M60 44 C56 38 46 36 38 39" stroke="#3b5226" stroke-width="1.4" fill="none" />
+          <path d="M60 44 C64 38 74 36 82 39" stroke="#3b5226" stroke-width="1.4" fill="none" />
+          <circle cx="54" cy="48" r="6.5" fill="#B3262B" />
+          <circle cx="66" cy="48" r="6.5" fill="#911111" />
+          <circle cx="60" cy="38" r="6.5" fill="#C8373B" />
+          <circle cx="58" cy="36" r="1.8" fill="#fff" opacity=".7" />
+          <circle cx="52" cy="46" r="1.6" fill="#fff" opacity=".6" />
+        </symbol>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10Z" fill="currentColor" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Gift intro -->
+    <section class="gift" id="gift" aria-label="Pak je cadeau uit">
+      <p class="gift__eyebrow">Buon Natale!</p>
+      <h1 class="gift__title">Er ligt een cadeau<br />onder de boom</h1>
+      <button class="box" id="openGift" aria-label="Open het cadeau">
+        <span class="box__lid"><span class="box__bow"></span></span>
+        <span class="box__body"></span>
+        <span class="box__shadow"></span>
+      </button>
+      <p class="gift__hint">Tik om uit te pakken</p>
+    </section>
+
+    <main class="invite" id="invite">
+      <header class="hero">
+        <svg class="holly holly--tl"><use href="#holly" /></svg>
+        <svg class="holly holly--tr"><use href="#holly" /></svg>
+        <div class="hero__logo-wrap">
+          <svg class="hero__holly hero__holly--l"><use href="#holly" /></svg>
+          <img class="hero__logo" src="/img/logo.svg" alt="Massimo Gelato" />
+          <svg class="hero__holly hero__holly--r"><use href="#holly" /></svg>
+        </div>
+        <h1 class="hero__title reveal">Cadeau:<br class="br-sm" /> Gelato Workshop!</h1>
+        <p class="hero__script reveal">Speciaal voor jullie</p>
+
+        <figure class="photo reveal">
+          <div class="photo__frame">
+            <img src="/img/team.jpg" alt="Het team met een gelato voor de deur van Massimo Gelato" />
+          </div>
+          <svg class="holly photo__holly photo__holly--tl"><use href="#holly" /></svg>
+          <svg class="holly photo__holly photo__holly--br"><use href="#holly" /></svg>
+          <figcaption class="ribbon">
+            <span class="ribbon__date">Zaterdag 16 januari 2027</span>
+            <span class="ribbon__place">15:00 uur &middot; Massimo Gelato &ndash; West</span>
+          </figcaption>
+        </figure>
+      </header>
+
+      <section class="countdown reveal" aria-label="Aftellen">
+        <p class="section-eyebrow">Nog even geduld&hellip;</p>
+        <div class="countdown__grid" id="countdown">
+          <div class="tick"><span data-unit="days">--</span><small>dagen</small></div>
+          <div class="tick"><span data-unit="hours">--</span><small>uur</small></div>
+          <div class="tick"><span data-unit="minutes">--</span><small>min</small></div>
+          <div class="tick"><span data-unit="seconds">--</span><small>sec</small></div>
+        </div>
+      </section>
+
+      <section class="program">
+        <h2 class="section-title reveal">Wat we gaan doen</h2>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__dot" aria-hidden="true">1</span>
+            <div class="step__card">
+              <span class="step__icon" aria-hidden="true">🍦</span>
+              <p class="step__eyebrow">Stap 1</p>
+              <h3 class="step__title">Ontdek de wereld van gelato</h3>
+              <p class="step__body">Leer waar gelato vandaan komt, welke ambachtelijke tradities erachter zitten en waarin het verschilt van gewoon ijs.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__dot" aria-hidden="true">2</span>
+            <div class="step__card">
+              <span class="step__icon" aria-hidden="true">👨‍🍳</span>
+              <p class="step__eyebrow">Stap 2</p>
+              <h3 class="step__title">Achter de toonbank</h3>
+              <p class="step__body">Kijk mee hoe de kenmerkende smaken van Massimo worden gemaakt: van het kiezen van de ingrediënten tot de uiteindelijke textuur.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__dot" aria-hidden="true">3</span>
+            <div class="step__card">
+              <span class="step__icon" aria-hidden="true">🥣</span>
+              <p class="step__eyebrow">Stap 3</p>
+              <h3 class="step__title">Maak je eigen ijs</h3>
+              <p class="step__body">Maak zelf een gelato- of sorbettosmaak, met alleen natuurlijke ingrediënten en zonder kunstmatige toevoegingen.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__dot" aria-hidden="true">4</span>
+            <div class="step__card">
+              <span class="step__icon" aria-hidden="true">🎁</span>
+              <p class="step__eyebrow">Stap 4</p>
+              <h3 class="step__title">Proeven en mee naar huis</h3>
+              <p class="step__body">Proef de smaken en neem een halve liter van jullie zelfgemaakte gelato mee naar huis.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="builder">
+        <img class="builder__art" src="/img/gelato-gelato.webp" alt="" aria-hidden="true" />
+        <div class="builder__inner">
+          <h2 class="section-title section-title--light reveal">Welke smaak maak jij?</h2>
+          <p class="section-sub section-sub--light reveal">Stel alvast je droomhoorntje samen, met maximaal drie bolletjes.</p>
+          <p class="builder__hint" id="autoHint">👆 Tik op een smaak om zelf te kiezen</p>
+          <div class="builder__stage">
+            <div class="cone" id="cone" aria-live="polite">
+              <div class="cone__scoops" id="scoops"></div>
+              <div class="cone__wafer"></div>
+            </div>
+            <div class="flavours">
+              <p class="flavours__label">Gelato</p>
+              <div class="flavours__list" id="gelatoList"></div>
+              <p class="flavours__label">Sorbetto</p>
+              <div class="flavours__list" id="sorbettoList"></div>
+              <div class="builder__actions">
+                <p class="builder__result" id="coneResult" aria-live="polite">Kies een smaak&hellip;</p>
+                <button class="btn btn--ghost" id="resetCone">Opnieuw</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="save reveal">
+        <svg class="save__star save__star--1"><use href="#star" /></svg>
+        <svg class="save__star save__star--2"><use href="#star" /></svg>
+        <h2 class="section-title">Zet het in je agenda</h2>
+        <p class="save__date">Zaterdag 16 januari 2027 &middot; 15:00 uur<br />Massimo Gelato &ndash; West</p>
+        <a class="save__address" href="https://www.google.com/maps/search/?api=1&query=Massimo+Gelato+Jan+Hanzenstraat+15+1053+SJ+Amsterdam" target="_blank" rel="noopener">📍 Jan Hanzenstraat 15, 1053 SJ Amsterdam</a>
+        <div class="save__actions">
+          <button class="btn" id="addCal">Toevoegen aan agenda</button>
+          <a class="btn btn--ghost" href="https://www.massimogelato.nl/" target="_blank" rel="noopener">Ontdek Massimo</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <svg class="holly holly--bl"><use href="#holly" /></svg>
+        <svg class="holly holly--br"><use href="#holly" /></svg>
+        <p class="footer__banner">Een smakelijk cadeau om samen te beleven</p>
+        <p class="footer__small">Amore, passione e pozzetti &middot; Buone feste!</p>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
